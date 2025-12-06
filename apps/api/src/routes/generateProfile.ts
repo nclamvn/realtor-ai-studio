@@ -3,10 +3,12 @@ import OpenAI from 'openai';
 
 const router = Router();
 
-// Initialize OpenAI client
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
-});
+// Helper function to get OpenAI client (lazy initialization)
+function getOpenAIClient() {
+  return new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY
+  });
+}
 
 // TypeScript interfaces
 interface PropertyInput {
@@ -127,6 +129,7 @@ Trả về dưới dạng JSON với cấu trúc:
     console.log('🤖 Calling OpenAI API...');
 
     // Call OpenAI
+    const openai = getOpenAIClient();
     const response = await openai.chat.completions.create({
       model: "gpt-4-turbo-preview",
       messages: [
