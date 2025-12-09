@@ -1,0 +1,114 @@
+/**
+ * Vibecode UI Design Tokens - CSS Variables
+ * Apple-minimal + Premium Purple-Glass
+ */
+
+/* Manhattan Font - Premium Serif for Headlines */
+@font-face {
+  font-family: 'Manhattan';
+  src: url('/fonts/Manhattan.woff2') format('woff2'),
+       url('/fonts/Manhattan.woff') format('woff'),
+       url('/fonts/Manhattan.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Font Families */
+  --font-display: 'Manhattan', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Accent Colors */
+  --vb-accent-primary-base: #7c3aed;
+  --vb-accent-primary-border: #8b5cf6;
+  --vb-accent-primary-soft: rgba(124, 58, 237, 0.15);
+
+  --vb-accent-secondary-base: #6366f1;
+  --vb-accent-secondary-border: #818cf8;
+  --vb-accent-secondary-soft: rgba(99, 102, 241, 0.15);
+
+  /* Background Colors */
+  --vb-bg-base: #07070c;
+  --vb-bg-surface-primary: rgba(17, 17, 24, 0.8);
+  --vb-bg-surface-elevated: rgba(24, 24, 32, 0.9);
+  --vb-bg-glass: rgba(255, 255, 255, 0.05);
+  --vb-bg-muted: rgba(255, 255, 255, 0.08);
+
+  /* Text Colors */
+  --vb-text-primary: #f9fafb;
+  --vb-text-secondary: #d1d5db;
+  --vb-text-muted: #9ca3af;
+  --vb-text-inverse: #1f2937;
+
+  /* Border Colors */
+  --vb-border-subtle: rgba(255, 255, 255, 0.1);
+  --vb-border-base: rgba(255, 255, 255, 0.2);
+  --vb-border-strong: rgba(255, 255, 255, 0.3);
+
+  /* Shadows */
+  --vb-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --vb-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --vb-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --vb-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* Blur */
+  --vb-blur-sm: blur(8px);
+  --vb-blur: blur(16px);
+  --vb-blur-lg: blur(24px);
+  --vb-blur-xl: blur(40px);
+
+  /* Transitions */
+  --vb-transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --vb-transition-base: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --vb-transition-slow: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base Styles */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--vb-bg-base);
+  color: var(--vb-text-primary);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vb-bg-surface-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vb-bg-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--vb-accent-primary-soft);
+  color: var(--vb-text-primary);
+}
+
+/* Display Font Class for Landing Page Headlines */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Landing Page Headlines */
+.landing-headline {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
